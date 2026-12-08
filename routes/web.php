@@ -2,20 +2,15 @@
 
 declare(strict_types=1);
 
-use App\Http\ViewResponse;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 
-return static function (string $path, string $method, array $query, Closure $controller): ViewResponse {
-    if ($path === '/') {
-        return $controller()->home();
-    }
+$read = ['GET', 'HEAD'];
+$slug = '{slug:[a-z0-9-]{1,100}}';
 
-    if (preg_match('~^/(categories|articles)/([a-z0-9-]{1,100})$~D', $path, $matches) !== 1) {
-        return ViewResponse::error(404, 'Страница не найдена');
-    }
-
-    [, $section, $slug] = $matches;
-    return match ($section) {
-        'categories' => $controller()->category($slug, $query),
-        'articles' => $controller()->article($slug, $method === 'GET'),
-    };
-};
+return [
+    [$read, '/', HomeController::class],
+    [$read, '/categories/' . $slug, CategoryController::class],
+    [$read, '/articles/' . $slug, ArticleController::class],
+];

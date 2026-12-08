@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Providers\Database;
+use App\Providers\DatabaseProvider;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
@@ -26,7 +26,7 @@ $articles = [
     ['article-views', 'Счётчик просмотров', 'Как увеличивать счётчик при параллельных запросах.', 'В одном UPDATE MySQL прибавляет единицу к текущему значению. Так два конкурентных запроса могут каждый увеличить счётчик.', ['php', 'mysql'], 2],
 ];
 
-$pdo = Database::connect();
+$pdo = DatabaseProvider::connect();
 $pdo->beginTransaction();
 
 try {

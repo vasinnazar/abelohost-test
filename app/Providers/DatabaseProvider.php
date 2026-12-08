@@ -6,7 +6,7 @@ namespace App\Providers;
 
 use PDO;
 
-final class Database
+final class DatabaseProvider
 {
     public static function connect(): PDO
     {
