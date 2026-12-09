@@ -2,8 +2,8 @@
 {block name="content"}
     <article class="post">
         <h1>{$article.title}</h1>
-        <p class="meta"><time datetime="{$article.date}">{$article.published_at|date_format:'%d.%m.%Y'}</time> · Просмотры: {$article.views}</p>
-        <ul class="tags" aria-label="Категории статьи">
+        <p class="meta"><time datetime="{$article.date}">{$article.published_at|date_format:'%d.%m.%Y'}</time> · Views: {$article.views}</p>
+        <ul class="tags" aria-label="Article categories">
             {foreach $categories as $category}
                 <li><a href="/categories/{$category.slug}">{$category.name}</a></li>
             {/foreach}
@@ -14,7 +14,7 @@
     </article>
     {if $related}
         <section aria-labelledby="related">
-            <h2 id="related">Похожие статьи</h2>
+            <h2 id="related">Related articles</h2>
             {include file="cards.tpl" articles=$related}
         </section>
     {/if}

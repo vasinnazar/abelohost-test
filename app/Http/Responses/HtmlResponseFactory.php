@@ -16,12 +16,17 @@ final class HtmlResponseFactory
     ) {
     }
 
-    public function create(ViewResponse $result): ResponseInterface
+    public function create(string $template, array $data = [], int $status = 200): ResponseInterface
     {
-        $response = $this->responses->createResponse($result->status)
+        $response = $this->responses->createResponse($status)
             ->withHeader('Content-Type', 'text/html; charset=UTF-8');
-        $response->getBody()->write($this->view->render($result->template, $result->data));
+        $response->getBody()->write($this->view->render($template, $data));
 
         return $response;
+    }
+
+    public function error(int $status, string $title): ResponseInterface
+    {
+        return $this->create('error.tpl', ['title' => $title], $status);
     }
 }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Repositories\Blog;
+namespace App\Repositories\Article;
 
 use App\Repositories\PdoQuery;
 
@@ -42,8 +42,11 @@ final class ArticleRepository implements ArticleRepositoryInterface
             SQL, $articleId, $articleId)->fetchAll();
     }
 
-    public function recordView(int $articleId): void
+    public function recordView(int $articleId): int|string|null
     {
         $this->queries->execute('UPDATE articles SET views = views + 1 WHERE id = ?', $articleId);
+        $views = $this->queries->execute('SELECT views FROM articles WHERE id = ?', $articleId)->fetchColumn();
+
+        return $views === false ? null : $views;
     }
 }

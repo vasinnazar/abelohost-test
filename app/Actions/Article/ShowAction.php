@@ -4,19 +4,20 @@ declare(strict_types=1);
 
 namespace App\Actions\Article;
 
-use App\Repositories\Blog\ArticleRepositoryInterface;
+use App\Exceptions\NotFoundException;
+use App\Repositories\Article\ArticleRepositoryInterface;
 
 final class ShowAction
 {
-    public function __construct(private readonly ArticleRepositoryInterface $blog)
+    public function __construct(private readonly ArticleRepositoryInterface $articleRepository)
     {
     }
 
-    public function execute(string $slug, bool $countView): ?array
+    public function handle(string $slug, bool $countView): array
     {
-        $article = $this->blog->findArticle($slug);
+        $article = $this->articleRepository->findArticle($slug);
         if ($article === null) {
-            return null;
+            throw new NotFoundException('Article not found');
         }
 
         $id = $article['id'];
@@ -24,13 +25,12 @@ final class ShowAction
         $data = [
             'title' => $article['title'],
             'article' => $article,
-            'categories' => $this->blog->articleCategories($id),
-            'related' => $this->blog->relatedArticles($id),
+            'categories' => $this->articleRepository->articleCategories($id),
+            'related' => $this->articleRepository->relatedArticles($id),
         ];
 
         if ($countView) {
-            $this->blog->recordView($id);
-            $data['article']['views'] = $this->blog->findArticle($slug)['views'] ?? $article['views'];
+            $data['article']['views'] = $this->articleRepository->recordView($id) ?? $article['views'];
         }
 
         return $data;

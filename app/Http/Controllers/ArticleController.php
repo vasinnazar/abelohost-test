@@ -5,24 +5,22 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\Article\ShowAction;
-use App\Http\Responses\ViewResponse;
+use App\Http\Requests\ArticleRequest;
+use App\Http\Responses\HtmlResponseFactory;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class ArticleController
 {
-    public function __construct(private readonly ShowAction $showArticle)
+    public function __construct(private readonly HtmlResponseFactory $responses)
     {
     }
 
-    public function __invoke(ServerRequestInterface $request): ViewResponse
+    public function show(ServerRequestInterface $request, ShowAction $action): ResponseInterface
     {
-        $data = $this->showArticle->execute(
-            $request->getAttribute('slug'),
-            $request->getMethod() === 'GET',
-        );
+        $input = ArticleRequest::fromRequest($request);
+        $data = $action->handle($input->slug, $input->countView);
 
-        return $data === null
-            ? ViewResponse::error(404, 'Статья не найдена')
-            : new ViewResponse('article.tpl', $data);
+        return $this->responses->create('article.tpl', $data);
     }
 }

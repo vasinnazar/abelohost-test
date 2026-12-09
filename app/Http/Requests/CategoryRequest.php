@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Enums\ArticleSort;
+use App\Exceptions\NotFoundException;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class CategoryRequest
@@ -16,7 +17,7 @@ final class CategoryRequest
     ) {
     }
 
-    public static function fromRequest(ServerRequestInterface $request): ?self
+    public static function fromRequest(ServerRequestInterface $request): self
     {
         $slug = $request->getAttribute('slug');
         $query = $request->getQueryParams();
@@ -27,7 +28,7 @@ final class CategoryRequest
         );
 
         if (!is_string($slug) || $page === false) {
-            return null;
+            throw new NotFoundException('Page not found');
         }
 
         $sortValue = $query['sort'] ?? null;

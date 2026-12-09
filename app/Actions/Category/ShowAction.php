@@ -5,35 +5,40 @@ declare(strict_types=1);
 namespace App\Actions\Category;
 
 use App\Enums\ArticleSort;
-use App\Repositories\Blog\CategoryRepositoryInterface;
+use App\Exceptions\NotFoundException;
+use App\Repositories\Category\CategoryRepositoryInterface;
 
 final class ShowAction
 {
     private const PAGE_SIZE = 6;
 
-    public function __construct(private readonly CategoryRepositoryInterface $blog)
+    public function __construct(private readonly CategoryRepositoryInterface $categoryRepository)
     {
     }
 
-    public function execute(string $slug, ArticleSort $sort, int $page): ?array
+    public function handle(string $slug, ArticleSort $sort, int $page): array
     {
-        $category = $this->blog->findCategory($slug);
+        $category = $this->categoryRepository->findCategory($slug);
         if ($category === null) {
-            return null;
+            throw new NotFoundException('Category not found');
         }
 
-        $total = $this->blog->countArticles($category['id']);
+        $total = $this->categoryRepository->countArticles($category['id']);
         $lastPage = max(1, (int) ceil($total / self::PAGE_SIZE));
+
+        if ($page > $lastPage) {
+            throw new NotFoundException('Page not found');
+        }
 
         return [
             'title' => $category['name'],
             'category' => $category,
-            'articles' => $page <= $lastPage ? $this->blog->categoryArticles(
+            'articles' => $this->categoryRepository->categoryArticles(
                 $category['id'],
                 $sort,
                 self::PAGE_SIZE,
                 ($page - 1) * self::PAGE_SIZE,
-            ) : [],
+            ),
             'sort' => $sort->value,
             'page' => $page,
             'lastPage' => $lastPage,

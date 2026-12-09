@@ -6,28 +6,21 @@ namespace App\Http\Controllers;
 
 use App\Actions\Category\ShowAction;
 use App\Http\Requests\CategoryRequest;
-use App\Http\Responses\ViewResponse;
+use App\Http\Responses\HtmlResponseFactory;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class CategoryController
 {
-    public function __construct(private readonly ShowAction $showCategory)
+    public function __construct(private readonly HtmlResponseFactory $responses)
     {
     }
 
-    public function __invoke(ServerRequestInterface $request): ViewResponse
+    public function show(ServerRequestInterface $request, ShowAction $action): ResponseInterface
     {
         $input = CategoryRequest::fromRequest($request);
-        if ($input === null) {
-            return ViewResponse::error(404, 'Страница не найдена');
-        }
+        $data = $action->handle($input->slug, $input->sort, $input->page);
 
-        $data = $this->showCategory->execute($input->slug, $input->sort, $input->page);
-
-        return match (true) {
-            $data === null => ViewResponse::error(404, 'Категория не найдена'),
-            $input->page > $data['lastPage'] => ViewResponse::error(404, 'Страница не найдена'),
-            default => new ViewResponse('category.tpl', $data),
-        };
+        return $this->responses->create('category.tpl', $data);
     }
 }

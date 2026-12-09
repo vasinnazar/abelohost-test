@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Repositories\Blog;
+namespace App\Repositories\Home;
 
 use PDO;
 

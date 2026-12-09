@@ -5,20 +5,20 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\Home\IndexAction;
-use App\Http\Responses\ViewResponse;
-use Psr\Http\Message\ServerRequestInterface;
+use App\Http\Responses\HtmlResponseFactory;
+use Psr\Http\Message\ResponseInterface;
 
 final class HomeController
 {
-    public function __construct(private readonly IndexAction $showHome)
+    public function __construct(private readonly HtmlResponseFactory $responses)
     {
     }
 
-    public function __invoke(ServerRequestInterface $request): ViewResponse
+    public function index(IndexAction $action): ResponseInterface
     {
-        return new ViewResponse('home.tpl', [
-            'title' => 'Журнал',
-            'sections' => $this->showHome->execute(),
+        return $this->responses->create('home.tpl', [
+            'title' => 'Journal',
+            'sections' => $action->handle(),
         ]);
     }
 }

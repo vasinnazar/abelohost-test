@@ -1,0 +1,10 @@
+{
+    "name": "abelohost-blog",
+    "private": true,
+    "scripts": {
+        "build:css": "sass --no-source-map resources/scss/blog.scss public/assets/blog.css"
+    },
+    "devDependencies": {
+        "sass": "^1.89.0"
+    }
+}

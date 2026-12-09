@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Actions\Home;
 
-use App\Repositories\Blog\HomeRepositoryInterface;
+use App\Repositories\Home\HomeRepositoryInterface;
 
 final class IndexAction
 {
-    public function __construct(private readonly HomeRepositoryInterface $blog)
+    public function __construct(private readonly HomeRepositoryInterface $homeRepository)
     {
     }
 
-    public function execute(): array
+    public function handle(): array
     {
-        return $this->blog->homeSections();
+        return $this->homeRepository->homeSections();
     }
 }

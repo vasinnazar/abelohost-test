@@ -5,7 +5,7 @@
             <div class="card-content">
                 <h3><a href="/articles/{$item.slug}">{$item.title}</a></h3>
                 <p>{$item.description}</p>
-                <p class="meta">{$item.published_at|date_format:'%d.%m.%Y'} · Просмотры: {$item.views}</p>
+                <p class="meta">{$item.published_at|date_format:'%d.%m.%Y'} · Views: {$item.views}</p>
             </div>
         </article>
     {/foreach}

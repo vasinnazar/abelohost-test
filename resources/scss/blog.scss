@@ -1,0 +1,69 @@
+$text: #172534;
+$background: #f5f7f9;
+$accent: #075b59;
+$header: #142c38;
+$border: #d5dfe6;
+$placeholder: #dce5eb;
+$muted: #435568;
+$control-border: #80949e;
+$surface: white;
+$radius: .75rem;
+
+:root {
+    color-scheme: light;
+    font: 16px/1.6 system-ui, sans-serif;
+    color: $text;
+    background: $background;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: $accent; }
+a:hover { text-decoration-thickness: 2px; }
+.container { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+.site-header {
+    padding: .8rem 0;
+    background: $header;
+
+    a {
+        color: $surface;
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+}
+main { padding-block: 2rem 4rem; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .75rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+section { margin-top: 2rem; }
+.section-header, .sort, .pagination, .tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+.section-header { justify-content: space-between; margin-bottom: 1rem; }
+.section-header h2 { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.card { overflow: hidden; border: 1px solid $border; border-radius: $radius; background: $surface; }
+.card img, .cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: $placeholder; }
+.card-content {
+    padding: 1rem;
+
+    p:last-child { margin-bottom: 0; }
+}
+.meta { color: $muted; font-size: .9rem; }
+button, .button, select {
+    border: 1px solid $control-border;
+    border-radius: .4rem;
+    padding: .45rem .7rem;
+    background: $surface;
+    color: inherit;
+    font: inherit;
+}
+button { cursor: pointer; }
+.pagination { margin-top: 1.5rem; }
+.post { max-width: 760px; margin-inline: auto; }
+.summary { font-size: 1.2rem; }
+.cover { border-radius: $radius; }
+.post-body { margin-top: 1.5rem; white-space: pre-line; }
+.tags { list-style: none; padding: 0; }
